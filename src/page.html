@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Startbal!</title>
+<meta name="claude:search" content="Startbal! is een speelbare retro tennisgame in 16-bit pixelstijl, in het Nederlands. Je speelt gangtennis in een studentenhuis met witte Startbal-rackets en een oranje balletje, over een net van dwars staande matrassen. Huistoernooi, vrije partij of met z'n tweeën op één toetsenbord; acht huisgenoten en drie gangen. Arcade sports game, 90s console tennis.">
+<meta name="description" content="Gangtennis uit het studentenhuis, in 16-bit stijl. Witte rackets, een oranje balletje en een net van matrassen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff7a10' stroke='%233a1420' stroke-width='1.5'/%3E%3Ccircle cx='5.6' cy='5.4' r='1.8' fill='%23ffd9a8'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Press Start 2P";src:url(data:font/woff2;base64,@@PS@@) format("woff2")}
+@font-face{font-family:Silkscreen;src:url(data:font/woff2;base64,@@SK@@) format("woff2")}
+:root{color-scheme:light;--muur:#f0dfae;--lam:#1c6470;--diep:#0e343c;--inkt:#1c1230;--bal:#ff7a10;--blauw:#1f4fd8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--lam);color:#fff;font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:focus-visible{outline:3px solid var(--bal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{height:100svh;min-height:420px;display:grid;grid-template-rows:minmax(0,1fr);background:linear-gradient(var(--muur) 0 56%,#cdb988 56% 56.6%,#f4ead0 56.6% 58.6%,#8f7f58 58.6% 59.2%,transparent 59.2%),repeating-linear-gradient(90deg,#124650 0 3px,var(--lam) 3px 44px)}
+#tv{display:grid;place-items:center;padding:clamp(6px,1.6vmin,18px)}
+#kast{position:relative;background:#2b2734;border-radius:22px 22px 14px 14px;padding:clamp(10px,2.2vmin,22px) clamp(10px,2.2vmin,22px) clamp(30px,5vmin,44px);box-shadow:inset 0 3px 0 #57506a,inset 0 -5px 0 #17131f,0 14px 0 -4px rgba(14,52,60,.55)}
+#glas{position:relative;background:#0c0816;border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px #14101c;line-height:0}
+#scherm{display:block;width:320px;height:224px;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none}
+#glas.lijnen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 calc(var(--px)*.66),rgba(10,4,24,.2) calc(var(--px)*.66) var(--px))}
+#laad{position:absolute;inset:0;display:grid;place-items:center;font:16px/1.4 "Press Start 2P",monospace;color:#fff;background:#14203c}
+#merk{position:absolute;left:clamp(14px,3vmin,30px);bottom:clamp(7px,1.3vmin,12px);background:#fff;color:var(--blauw);font:800 italic 15px/1 "Trebuchet MS",sans-serif;padding:4px 9px 5px;border-radius:5px;transform:rotate(-2deg)}
+#lamp{position:absolute;right:clamp(16px,3vmin,32px);bottom:clamp(11px,2vmin,18px);width:10px;height:10px;border-radius:50%;background:var(--bal);box-shadow:0 0 8px var(--bal)}
+#toets{display:none;width:0;min-width:100%}
+@media not all and (pointer:coarse){
+ #kast{padding-bottom:8px}#merk,#lamp{display:none}
+ #toets{display:grid;gap:5px;padding-top:9px;min-height:43px;align-content:center}
+}
+.rij{display:flex;flex-wrap:wrap;gap:5px 14px;justify-content:center;align-items:center}
+.rij b{min-width:5em;font-size:14px;color:#ffe25a}.rij strong{font-size:16px;color:#ffe25a}
+.gr{display:inline-flex;gap:3px;align-items:center}.gr em{font-style:normal;font-size:14px;line-height:1;margin-left:4px;color:#f4ead0}
+.gr button{min-width:30px;height:30px;padding:0 7px;border-radius:6px;background:var(--k);color:#1c1230;font:800 16px/1 "Trebuchet MS","Segoe UI",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.gr button.in{background:#fff;transform:translateY(3px);box-shadow:0 0 0 2px var(--bal)}
+.pad{display:none}
+#kruis{width:min(37vw,168px);aspect-ratio:1;border-radius:50%;background:#17131f;position:relative;touch-action:none;padding:0}
+#kruis svg{width:100%;height:100%;display:block;pointer-events:none}
+#kruis path{fill:#4a4358}#kruis.l .l,#kruis.r .r,#kruis.u .u,#kruis.d .d{fill:var(--bal)}
+#knop{display:flex;gap:8px;align-items:end}
+#knop button{width:min(15.5vw,70px);aspect-ratio:1;border-radius:50%;background:var(--k);color:#1c1230;font-weight:800;font-size:22px;line-height:1;box-shadow:inset 0 -5px 0 rgba(0,0,0,.28);padding:0}
+#knop button small{display:block;font-size:13px;font-weight:700;margin-top:2px}
+#knop button:nth-child(2){transform:translateY(-14px)}#knop button:nth-child(3){transform:translateY(-28px)}
+#knop .in{box-shadow:inset 0 4px 0 rgba(0,0,0,.3);filter:brightness(1.15)}
+#start{background:#4a4358;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px}
+@media (pointer:coarse){
+ main{grid-template:"tv tv" minmax(0,1fr) "st st" auto "kr kn" auto/minmax(0,.8fr) minmax(0,1fr);min-height:0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ #tv{grid-area:tv}.pad{display:grid;place-items:center}#pk{grid-area:kr}#pn{grid-area:kn}#ps{grid-area:st;padding:4px 0 10px}
+}
+@media (pointer:coarse) and (orientation:landscape){
+ main{grid-template:"kr tv kn" minmax(0,1fr) "kr tv st" auto/minmax(118px,1fr) auto minmax(118px,1fr);padding-bottom:6px}
+ #tv{width:min(64vw,142svh)}#kruis{width:min(17vw,150px)}#knop{flex-direction:column-reverse;gap:6px}#knop button{width:min(19svh,62px)}#knop button:nth-child(n){transform:none}#kast{padding-bottom:26px}#merk{font-size:13px;bottom:4px;padding:2px 7px 3px}#lamp{bottom:8px}
+}
+</style>
+<main>
+ <div id="tv"><div id="kast"><div id="glas"><canvas id="scherm" width="320" height="224" role="img" aria-label="Speelscherm van Startbal!, te bedienen met pijltjestoetsen en Z, X en C"></canvas><div id="laad">Even dweilen...</div></div><div id="toets" aria-label="Bediening"></div><span id="merk">Startbal!</span><span id="lamp"></span></div></div>
+ <div class="pad" id="ps"><button id="start" data-b="s">Start / pauze</button></div>
+ <div class="pad" id="pk"><div id="kruis" aria-label="Richtingskruis"><svg viewBox="0 0 100 100"><path class="u" d="M36 8h28v28L50 48 36 36z"/><path class="r" d="M92 36v28H64L52 50l12-14z"/><path class="d" d="M64 92H36V64l14-12 14 12z"/><path class="l" d="M8 64V36h28l12 14-12 14z"/></svg></div></div>
+ <div class="pad" id="pn"><div id="knop"><button id="ka" data-b="a" style="--k:#ff6a4a">A<small>Klap</small></button><button id="kb" data-b="b" style="--k:#f0c62c">B<small>Lob</small></button><button id="kc" data-b="c" style="--k:#5ab4ff">C<small>Band</small></button></div></div>
+</main>
+<style>
+#uitleg{background:var(--diep);padding:clamp(26px,4vw,52px) max(5vw,16px)}
+#uitleg>div{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 48px}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;align-items:center}
+dt{display:flex;gap:5px;flex-wrap:wrap}dd{margin:0}
+kbd{background:#f4ead0;color:var(--inkt);font:700 14px/1 "Trebuchet MS",sans-serif;padding:7px 9px;border-radius:6px;box-shadow:0 3px 0 #b9a67e}
+#uitleg p{margin:0 0 10px}
+</style>
+<section id="uitleg"><div>
+ <div><h2>Alleen spelen</h2><dl><dt><kbd>pijltjes</kbd></dt><dd>Lopen en richten</dd><dt><kbd>Z</kbd> <kbd>K</kbd></dt><dd>Klap, opgooien en kiezen</dd><dt><kbd>X</kbd> <kbd>L</kbd></dt><dd>Lob, en terug in het menu</dd><dt><kbd>C</kbd> <kbd>B</kbd></dt><dd>Bandje via de muur</dd><dt><kbd>Enter</kbd></dt><dd>Pauze</dd><dt><kbd>M</kbd></dt><dd>Geluid aan of uit</dd></dl></div>
+ <div><h2>Met z’n tweeën</h2><dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Speler 1, vooraan</dd><dt><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd></dt><dd>Klap, lob, bandje</dd><dt><kbd>pijltjes</kbd></dt><dd>Speler 2, achteraan</dd><dt><kbd>,</kbd><kbd>.</kbd><kbd>/</kbd></dt><dd>Klap, lob, bandje (of 1, 2, 3 op het numerieke deel)</dd></dl></div>
+ <div><h2>Punten pakken</h2><p>Sla net voordat de bal bij je is. Te vroeg of te laat kost je richting en vaart.</p><p>Houd een richting vast tijdens je slag: opzij kiest de hoek, omhoog slaat diep, omlaag legt hem kort.</p><p>Staat de ander aan het net? Lob. Staat hij in een hoek? Bandje.</p></div>
+</div></section>
+<script>
+{
+@@JS@@
+}
+</script>
+</body></html>
